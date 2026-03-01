@@ -66,7 +66,7 @@ func TestMerge(t *testing.T) {
 			w := bufio.NewWriter(out)
 			lw := NewWriter(w)
 
-			var readers []LineReader
+			readers := make([]LineReader, 0, len(tc.in))
 			for _, s := range tc.in {
 				readers = append(readers, newStringReader(s))
 			}
